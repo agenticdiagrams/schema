@@ -4,5 +4,14 @@
   "prConcurrentLimit": 1,
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": true
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "The test-node-24 CI job deliberately tracks the older LTS; only the Node 26 jobs should follow new majors.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["node"],
+      "matchCurrentValue": "24",
+      "enabled": false
+    }
+  ]
 }
