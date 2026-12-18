@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { validate, validateIdentities } from './index';
+import { validateIdentities } from './identity';
+import { validate } from './index';
 
 const agentic = '0.1';
 const aToB = { from: 'a', to: 'b' };

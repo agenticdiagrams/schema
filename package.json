@@ -17,6 +17,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./identity": {
+      "import": {
+        "types": "./dist/identity.d.ts",
+        "default": "./dist/identity.js"
+      },
+      "require": {
+        "types": "./dist/identity.d.cts",
+        "default": "./dist/identity.cjs"
+      }
+    },
     "./schema.json": "./schema/agentic.v0.1.json"
   },
   "files": [

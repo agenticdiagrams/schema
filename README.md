@@ -34,7 +34,9 @@ if (!result.valid) {
 
 Use `validateIdentities(doc)` to check optional edge and step IDs and directed
 edge references independently of structural validation. It accepts parsed
-objects and reports invalid fields by JSON Pointer path.
+objects and reports invalid fields by JSON Pointer path. Browser clients can
+import this function from `@agenticdiagrams/schema/identity` to avoid loading
+the full JSON Schema compiler and generating code at runtime.
 
 ### JSON Schema
 
