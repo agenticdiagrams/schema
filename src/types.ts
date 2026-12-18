@@ -78,6 +78,8 @@ export interface AgenticEdgeMetadata {
 export type AgenticEdgeArrows = 'none' | 'start' | 'end' | 'both';
 
 export interface AgenticInlineEdge {
+  /** Stable identity, when supplied. */
+  id?: string;
   to: string;
   type?: string;
   label?: string;
@@ -91,6 +93,8 @@ export interface AgenticInlineEdge {
 }
 
 export interface AgenticEdge {
+  /** Stable identity, when supplied. */
+  id?: string;
   from: string;
   to: string;
   type?: string;
@@ -106,6 +110,8 @@ export interface AgenticEdge {
 
 /** Fields shared by both step forms. */
 export interface AgenticStepDetail {
+  /** Stable identity, when supplied. */
+  id?: string;
   type?: string;
   label?: string;
   payload?: string;
@@ -123,6 +129,8 @@ export interface AgenticStepDetail {
 
 /** A step that is a message between two nodes. */
 export interface AgenticMessageStep extends AgenticStepDetail {
+  /** ID of the directed connection used by this message. */
+  edge?: string;
   from: string;
   to: string;
   nodes?: never;
@@ -130,6 +138,7 @@ export interface AgenticMessageStep extends AgenticStepDetail {
 
 /** A step that highlights nodes together — one node, or more than two. */
 export interface AgenticHighlightStep extends AgenticStepDetail {
+  edge?: never;
   /** Node ids highlighted at this step (at least one, no duplicates). */
   nodes: string[];
   from?: never;

@@ -17,4 +17,4 @@ export type {
 } from './types';
 
 export { validate } from './validate';
-export type { ValidationResult } from './validate';
+export { validateIdentities, type ValidationResult } from './identity';
