@@ -16,5 +16,5 @@ export type {
   AgenticLayout,
 } from './types';
 
-export { validate } from './validate';
+export { validate, validateIdentities } from './validate';
 export type { ValidationResult } from './validate';
