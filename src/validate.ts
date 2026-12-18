@@ -2,6 +2,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import schema from '../schema/agentic.v0.1.json';
 
+import { validateExtensions } from './extensions';
 import { validateIdentities, type ValidationResult } from './identity';
 
 const ajv = new Ajv2020({ allErrors: true });
@@ -11,7 +12,7 @@ const compiledValidate = ajv.compile(schema);
 /**
  * Validate a parsed YAML object against the agentic schema v0.1.
  *
- * This checks structure and identity references. It does not parse YAML strings.
+ * This checks structure, identity references and portable extensions. It does not parse YAML strings.
  * Use your preferred YAML parser (js-yaml, yaml, etc.) first.
  *
  * @example
@@ -27,6 +28,10 @@ const compiledValidate = ajv.compile(schema);
  * ```
  */
 export function validate(data: unknown): ValidationResult {
+  // Check extension depth and size before Ajv traverses the recursive schema.
+  const extensions = validateExtensions(data);
+  if (!extensions.valid) return extensions;
+
   const valid = compiledValidate(data);
 
   if (valid) {

@@ -1,0 +1,6 @@
+{
+  "agentic": "0.1",
+  "extensions": {
+    "Com.Example.Governance": { "restricted": true }
+  }
+}

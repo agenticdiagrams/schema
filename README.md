@@ -38,6 +38,11 @@ objects and reports invalid fields by JSON Pointer path. Browser clients can
 import this function from `@agenticdiagrams/schema/identity` to avoid loading
 the full JSON Schema compiler and generating code at runtime.
 
+For a browser or CSP-constrained runtime, import `validateExtensions` from
+`@agenticdiagrams/schema/extensions`. It checks [portable extension maps](docs/spec.md#portable-extensions)
+on parsed documents or document-shaped subsets without loading Ajv. The main
+`validate()` entry point runs the extension, structure and identity checks.
+
 ### JSON Schema
 
 Use the JSON Schema directly for editor support or other tools:
@@ -68,11 +73,12 @@ See the full [Agentic YAML Specification v0.1](docs/spec.md).
 
 ## Examples
 
-The [`examples/`](examples/) directory contains complete `.agentic.yaml` files:
+The [`examples/`](examples/) directory contains complete diagram files.
 
 - **[simple-agent](examples/simple-agent.agentic.yaml)** — Support bot with knowledge base search
 - **[multi-agent-with-guardrails](examples/multi-agent-with-guardrails.agentic.yaml)** — Pipeline with input/output guardrails and human approval
 - **[kitchen-manager](examples/kitchen-manager.agentic.yaml)** — Multi-agent system with MCP tools and parallel scenarios
+- **[namespaced-extensions](examples/namespaced-extensions.json)** — Portable data on the document, nodes, both edge forms and scenarios, using the JSON subset of YAML.
 
 ## Minimum valid document
 
