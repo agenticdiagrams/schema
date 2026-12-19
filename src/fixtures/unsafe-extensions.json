@@ -1,0 +1,11 @@
+{
+  "agentic": "0.1",
+  "nodes": {
+    "planner": {
+      "type": "agent",
+      "extensions": {
+        "com.example.governance": { "policy": [{ "constructor": { "injected": true } }] }
+      }
+    }
+  }
+}

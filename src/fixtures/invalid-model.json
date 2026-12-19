@@ -1,0 +1,11 @@
+{
+  "agentic": "0.1",
+  "nodes": {
+    "assistant": { "type": "system" },
+    "worker": { "type": "backend" }
+  },
+  "architecture": {
+    "assistant": { "role": "system", "parent": "worker" },
+    "worker": { "role": "container", "parent": "assistant" }
+  }
+}
