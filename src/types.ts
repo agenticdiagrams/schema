@@ -1,11 +1,12 @@
 import type { AgenticExtensions } from './extensions';
+import type { AgenticModelSections } from './model';
 
 /**
  * TypeScript types matching the agentic YAML spec v0.1.
  * These represent the parsed YAML structure, not any editor-specific model.
  */
 
-export interface AgenticYaml {
+export interface AgenticYaml extends AgenticModelSections {
   extensions?: AgenticExtensions;
   agentic: '0.1';
   diagram?: AgenticDiagram;

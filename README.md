@@ -41,7 +41,13 @@ the full JSON Schema compiler and generating code at runtime.
 For a browser or CSP-constrained runtime, import `validateExtensions` from
 `@agenticdiagrams/schema/extensions`. It checks [portable extension maps](docs/spec.md#portable-extensions)
 on parsed documents or document-shaped subsets without loading Ajv. The main
-`validate()` entry point runs the extension, structure and identity checks.
+`validate()` entry point runs the extension, structure, identity and model checks.
+
+Use `validateModelSections(doc)` from `@agenticdiagrams/schema/model` to
+check [views, layers, architecture and tags](docs/spec.md#model-views) without Ajv.
+To validate these sections against a native graph, pass its IDs as the second
+argument, `{ nodeIds, edgeIds }`. Both forms return the first model section
+error with its JSON Pointer path.
 
 ### JSON Schema
 
@@ -57,15 +63,17 @@ on IDs.
 
 ## What's in the box
 
-| Export                 | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `AgenticYaml`          | Root document type                       |
-| `AgenticNode`          | Node definition                          |
-| `AgenticEdge`          | Edge (connection) definition             |
-| `AgenticScenario`      | Flow scenario with steps                 |
-| `AgenticLayout`        | Layout hints (positions, sizes, styles)  |
-| `validate()`           | Structure and stable identity validation |
-| `validateIdentities()` | Stable ID and reference checks           |
+| Export                    | Description                                |
+| ------------------------- | ------------------------------------------ |
+| `AgenticYaml`             | Root document type                         |
+| `AgenticNode`             | Node definition                            |
+| `AgenticEdge`             | Edge (connection) definition               |
+| `AgenticScenario`         | Flow scenario with steps                   |
+| `AgenticLayout`           | Layout hints (positions, sizes, styles)    |
+| `validate()`              | Structure and stable identity validation   |
+| `validateIdentities()`    | Stable ID and reference checks             |
+| `AgenticModelSections`    | Named views, layers, architecture and tags |
+| `validateModelSections()` | Checks model sections and their references |
 
 ## Spec
 
@@ -79,6 +87,7 @@ The [`examples/`](examples/) directory contains complete diagram files.
 - **[multi-agent-with-guardrails](examples/multi-agent-with-guardrails.agentic.yaml)** — Pipeline with input/output guardrails and human approval
 - **[kitchen-manager](examples/kitchen-manager.agentic.yaml)** — Multi-agent system with MCP tools and parallel scenarios
 - **[namespaced-extensions](examples/namespaced-extensions.json)** — Portable data on the document, nodes, both edge forms and scenarios, using the JSON subset of YAML.
+- **[research-assistant-views](examples/research-assistant-views.json)** — One model with context, container, engineering and deployment views, using the JSON subset of YAML.
 
 ## Minimum valid document
 

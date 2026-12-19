@@ -23,3 +23,15 @@ export {
   type AgenticExtensions,
   type AgenticExtensionValue,
 } from './extensions';
+export {
+  validateModelSections,
+  type AgenticArchitectureNode,
+  type AgenticArchitectureRole,
+  type AgenticBendHandle,
+  type AgenticBendSide,
+  type AgenticEdgeBends,
+  type AgenticLayer,
+  type AgenticModelGraphIds,
+  type AgenticModelSections,
+  type AgenticView,
+} from './model';
