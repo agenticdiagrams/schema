@@ -297,3 +297,21 @@ describe('portable model sections', () => {
     );
   });
 });
+
+it('checks source links in browsers without URL.canParse', () => {
+  const OriginalURL = URL;
+  const LegacyURL = class extends OriginalURL {};
+  Object.defineProperty(LegacyURL, 'canParse', { value: undefined });
+  vi.stubGlobal('URL', LegacyURL);
+  try {
+    const check = (source_url: string) =>
+      validateModelSections({
+        nodes: { a: { type: 'tool' } },
+        architecture: { a: { role: 'component', source_url } },
+      }).valid;
+    expect(check('https://example.com/source')).toBe(true);
+    expect(check('https://example.com:99999/source')).toBe(false);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

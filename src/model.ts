@@ -161,10 +161,14 @@ function sourceUrl(value: unknown, path: string): void {
     authority.includes('@') ||
     /[^\x21-\x7e]|[<>"{}|^\x60\\]/.test(input) ||
     /[[\]]|#.*#/.test(suffix) ||
-    /%(?![a-f0-9]{2})/i.test(input) ||
-    !URL.canParse(input)
+    /%(?![a-f0-9]{2})/i.test(input)
   )
     fail(path, 'must be an absolute HTTP(S) URL without credentials');
+  try {
+    new URL(input);
+  } catch {
+    fail(path, 'must be an absolute HTTP(S) URL without credentials');
+  }
 }
 
 function graphIds(
