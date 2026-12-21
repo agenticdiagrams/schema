@@ -2,10 +2,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import schema from '../schema/agentic.v0.1.json';
 
-export interface ValidationResult {
-  valid: boolean;
-  errors: string[];
-}
+import { validateIdentities, type ValidationResult } from './identity';
 
 const ajv = new Ajv2020({ allErrors: true });
 addFormats(ajv);
@@ -14,7 +11,7 @@ const compiledValidate = ajv.compile(schema);
 /**
  * Validate a parsed YAML object against the agentic schema v0.1.
  *
- * This validates structure only — it does not parse YAML strings.
+ * This checks structure and identity references. It does not parse YAML strings.
  * Use your preferred YAML parser (js-yaml, yaml, etc.) first.
  *
  * @example
@@ -33,7 +30,7 @@ export function validate(data: unknown): ValidationResult {
   const valid = compiledValidate(data);
 
   if (valid) {
-    return { valid: true, errors: [] };
+    return validateIdentities(data);
   }
 
   const errors = (compiledValidate.errors ?? []).map((err) => {
