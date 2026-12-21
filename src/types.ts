@@ -1,9 +1,13 @@
+import type { AgenticExtensions } from './extensions';
+import type { AgenticModelSections } from './model';
+
 /**
  * TypeScript types matching the agentic YAML spec v0.1.
  * These represent the parsed YAML structure, not any editor-specific model.
  */
 
-export interface AgenticYaml {
+export interface AgenticYaml extends AgenticModelSections {
+  extensions?: AgenticExtensions;
   agentic: '0.1';
   diagram?: AgenticDiagram;
   nodes?: Record<string, AgenticNode>;
@@ -23,6 +27,7 @@ export interface AgenticDiagram {
 }
 
 export interface AgenticNode {
+  extensions?: AgenticExtensions;
   type: string;
   label?: string;
   sub_title?: string;
@@ -78,6 +83,7 @@ export interface AgenticEdgeMetadata {
 export type AgenticEdgeArrows = 'none' | 'start' | 'end' | 'both';
 
 export interface AgenticInlineEdge {
+  extensions?: AgenticExtensions;
   /** Stable identity, when supplied. */
   id?: string;
   to: string;
@@ -93,6 +99,7 @@ export interface AgenticInlineEdge {
 }
 
 export interface AgenticEdge {
+  extensions?: AgenticExtensions;
   /** Stable identity, when supplied. */
   id?: string;
   from: string;
@@ -149,6 +156,7 @@ export interface AgenticHighlightStep extends AgenticStepDetail {
 export type AgenticStep = AgenticMessageStep | AgenticHighlightStep;
 
 export interface AgenticScenario {
+  extensions?: AgenticExtensions;
   name: string;
   description?: string;
   steps?: AgenticStep[];

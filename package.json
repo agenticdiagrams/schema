@@ -27,12 +27,33 @@
         "default": "./dist/identity.cjs"
       }
     },
+    "./extensions": {
+      "import": {
+        "types": "./dist/extensions.d.ts",
+        "default": "./dist/extensions.js"
+      },
+      "require": {
+        "types": "./dist/extensions.d.cts",
+        "default": "./dist/extensions.cjs"
+      }
+    },
+    "./model": {
+      "import": {
+        "types": "./dist/model.d.ts",
+        "default": "./dist/model.js"
+      },
+      "require": {
+        "types": "./dist/model.d.cts",
+        "default": "./dist/model.cjs"
+      }
+    },
     "./schema.json": "./schema/agentic.v0.1.json"
   },
   "files": [
     "dist",
     "schema",
-    "examples"
+    "examples",
+    "docs/spec.md"
   ],
   "scripts": {
     "build": "tsdown",

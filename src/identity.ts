@@ -1,24 +1,8 @@
+import { invalidIdMessage, isStableId } from './stableId';
+
 export interface ValidationResult {
   valid: boolean;
   errors: string[];
-}
-
-const textEncoder = new TextEncoder();
-const invalidIdCharacter = /[/\u0000-\u001f\u007f-\u009f\uD800-\uDFFF]/u;
-const invalidIdMessage =
-  'must be a nonblank ID of at most 256 UTF-8 bytes, without slashes, control characters, lone surrogates or reserved names';
-
-function isStableId(value: unknown): value is string {
-  return (
-    typeof value === 'string' &&
-    value.trim().length > 0 &&
-    value.length <= 256 &&
-    textEncoder.encode(value).length <= 256 &&
-    !invalidIdCharacter.test(value) &&
-    value !== '.' &&
-    value !== '..' &&
-    !(value.length >= 4 && value.startsWith('__') && value.endsWith('__'))
-  );
 }
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
