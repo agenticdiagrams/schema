@@ -62,7 +62,7 @@
     "test:watch": "vitest",
     "lint": "prettier --check .",
     "format": "prettier --write .",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "node scripts/check-release.cjs && npm run build"
   },
   "keywords": [
     "agentic",

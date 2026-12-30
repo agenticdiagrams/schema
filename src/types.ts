@@ -8,7 +8,8 @@ import type { AgenticModelSections } from './model';
 
 export interface AgenticYaml extends AgenticModelSections {
   extensions?: AgenticExtensions;
-  agentic: '0.1';
+  /** Writer release, or the legacy family marker when the patch is unknown. */
+  agentic: '0.1' | `0.1.${bigint}`;
   diagram?: AgenticDiagram;
   nodes?: Record<string, AgenticNode>;
   edges?: AgenticEdge[];
