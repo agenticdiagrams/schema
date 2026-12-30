@@ -105,6 +105,8 @@ describe('validate', () => {
       'user',
       'output',
       'knowledge_base',
+      'cloud_project',
+      'api_usage_account',
       'environment',
       'text_label',
       'divider',
@@ -116,6 +118,20 @@ describe('validate', () => {
       });
       expect(result.valid, `node type "${type}" should be valid`).toBe(true);
     }
+  });
+
+  it('accepts projects and usage accounts without a role marker', () => {
+    const document = {
+      agentic: '0.1',
+      nodes: {
+        project: { type: 'cloud_project', provider: 'Example Cloud' },
+        usage: { type: 'api_usage_account', provider: 'Example API', sub_type: 'metered' },
+      },
+      edges: [{ from: 'project', to: 'usage', type: 'data' }],
+    };
+    expect(validate(document).errors).toEqual([]);
+    document.nodes.usage.type = 'apiUsageAccount';
+    expect(validate(document).valid).toBe(false);
   });
 
   it('rejects missing agentic version', () => {
