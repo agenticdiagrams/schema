@@ -57,6 +57,10 @@ Use the JSON Schema directly for editor support or other tools:
 import schema from '@agenticdiagrams/schema/schema.json';
 ```
 
+New documents identify their target schema release in the first line, such as `agentic: '0.1.11'`. Legacy `agentic: '0.1'` documents remain valid. The validator checks the document against the installed schema within the 0.1 family.
+
+For maintainers, set the first `properties.agentic.examples` entry in the JSON Schema to the intended release when updating the examples. Editors suggest that value. Publishing checks it against the package version after the version bump.
+
 The public schema is at `https://agenticdiagrams.com/schemas/agentic/0.1.json`.
 Use the package validator for reference checks and the exact UTF-8 byte limit
 on IDs.
@@ -92,13 +96,13 @@ The [`examples/`](examples/) directory contains complete diagram files.
 ## Minimum valid document
 
 ```yaml
-agentic: '0.1'
+agentic: '0.1.11'
 ```
 
 A practical minimum:
 
 ```yaml
-agentic: '0.1'
+agentic: '0.1.11'
 nodes:
   my-agent:
     type: agent

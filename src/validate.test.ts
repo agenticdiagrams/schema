@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { validate } from './validate';
 
 describe('validate', () => {
+  it.each(['0.1', '0.1.0', '0.1.10', '0.1.11', '0.1.100'])(
+    'accepts the 0.1 family and writer release %s',
+    (agentic) => expect(validate({ agentic }).errors).toEqual([]),
+  );
+
+  it.each([0.1, '0.1.', '0.1.01', '0.1.-1', '0.1.11-beta', '0.1.11.0', '0.2.0', '0.1.1\n'])(
+    'rejects invalid or incompatible writer release %s',
+    (agentic) => expect(validate({ agentic }).valid).toBe(false),
+  );
+
   it('accepts a minimal valid document', () => {
     const result = validate({ agentic: '0.1' });
     expect(result.valid).toBe(true);
